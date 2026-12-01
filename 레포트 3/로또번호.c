@@ -1,13 +1,15 @@
-#include <stdio.h>
+#include <stdio.h>  // Standard input and output
+#include <stdlib.h> // Random number functions
+#include <time.h>   // Current time function
 
-#define SIZE 6
-#define MAX_NUM 45
+#define SIZE 6      // Number of lotto numbers
+#define MAX_NUM 45  // Maximum lotto number
 
 int main(void)
 {
-    int lotto[SIZE] = {5, 17, 19, 28, 29, 31}; // Fixed winning numbers
+    int lotto[SIZE]; // Winning numbers
     int user[SIZE];  // User numbers
-    int bonus = 7;  // Fixed bonus number
+    int bonus;       // Bonus number
     int num;         // Temporary number
     int duplicate;   // Duplicate check flag
     int temp;        // Temporary variable for swapping
@@ -17,6 +19,51 @@ int main(void)
 
     int *p;          // Pointer for printing
     int *pa, *pb;    // Pointers for swapping
+
+    // Initialize the random number generator
+    srand((unsigned)time(NULL));
+
+    // Generate six unique winning numbers
+    for (i = 0; i < SIZE; i++)
+    {
+        do
+        {
+            num = rand() % MAX_NUM + 1;
+            duplicate = 0;
+
+            // Check previously generated numbers
+            for (j = 0; j < i; j++)
+            {
+                if (num == lotto[j])
+                {
+                    duplicate = 1;
+                    break;
+                }
+            }
+
+        } while (duplicate == 1);
+
+        // Store the unique winning number
+        lotto[i] = num;
+    }
+
+    // Generate a unique bonus number
+    do
+    {
+        bonus = rand() % MAX_NUM + 1;
+        duplicate = 0;
+
+        // Compare with all winning numbers
+        for (i = 0; i < SIZE; i++)
+        {
+            if (bonus == lotto[i])
+            {
+                duplicate = 1;
+                break;
+            }
+        }
+
+    } while (duplicate == 1);
 
     // Sort winning numbers using bubble sort
     for (i = 0; i < SIZE - 1; i++)
